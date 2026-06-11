@@ -44,8 +44,9 @@ export function ConfigTab({ data, onUpdate }: ConfigTabProps) {
   );
 
   const handleSliderChange = useCallback(
-    (value: number) => {
-      const newVal = Number((value / 100).toFixed(2));
+    (value: number | readonly number[]) => {
+      const val = typeof value === 'number' ? value : value[0];
+      const newVal = Number((val / 100).toFixed(2));
       setSliderValue(newVal);
       onUpdate({ sliderValue: newVal, cpuValue: newVal });
     },
@@ -128,7 +129,7 @@ export function ConfigTab({ data, onUpdate }: ConfigTabProps) {
         <div className="flex items-center gap-3">
           <div className="flex-1">
             <Slider
-              value={sliderDisplayValue}
+              value={[sliderDisplayValue]}
               onValueChange={handleSliderChange}
               max={100}
               min={0}

@@ -46,7 +46,7 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ReactFlowProvider>
-        <TooltipProvider delayDuration={200}>
+        <TooltipProvider delay={200}>
           <AppLayout />
         </TooltipProvider>
       </ReactFlowProvider>

@@ -17,7 +17,7 @@ const GithubIcon = ({ className, size }: { className?: string; size: number }) =
 );
 
 export function LeftRail() {
-  const nodes = useNodes();
+  const nodes = useNodes<ServiceNodeType>();
   const setSelectedNode = useAppStore((s) => s.setSelectedNode);
   const selectedNodeId = useAppStore((s) => s.selectedNodeId);
   const { fitView } = useReactFlow();
@@ -82,7 +82,7 @@ export function LeftRail() {
 
             return (
               <Tooltip key={node.id}>
-                <TooltipTrigger asChild>
+                <TooltipTrigger render={
                   <button
                     onClick={() => handleNodeClick(node)}
                     className={`
@@ -98,7 +98,7 @@ export function LeftRail() {
                       <div className="absolute -left-1.5 top-1/2 -translate-y-1/2 w-1 h-4 bg-blue-500 rounded-r-md" />
                     )}
                   </button>
-                </TooltipTrigger>
+                } />
                 <TooltipContent side="right" className="bg-gray-900 text-gray-50 border-gray-800 dark:bg-[#1a1a2e] dark:text-white/80 dark:border-white/[0.1] text-xs">
                   {label}
                 </TooltipContent>

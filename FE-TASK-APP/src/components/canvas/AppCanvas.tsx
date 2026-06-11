@@ -55,7 +55,7 @@ export function AppCanvas() {
   // Refs to always have the latest nodes/edges available in effects
   const nodesRef = useRef(nodes);
   const edgesRef = useRef(edges);
-  
+
   useEffect(() => {
     nodesRef.current = nodes;
     edgesRef.current = edges;
@@ -169,7 +169,7 @@ export function AppCanvas() {
 
     let iconColor = '#3b82f6';
     let nodeType: 'database' | 'service' = 'service';
-    
+
     if (dbType === 'Mongo') { iconColor = '#10b981'; nodeType = 'database'; }
     if (dbType === 'Redis') { iconColor = '#ef4444'; nodeType = 'database'; }
     if (dbType === 'SQL') { iconColor = '#3b82f6'; nodeType = 'database'; }
@@ -197,11 +197,11 @@ export function AppCanvas() {
     };
 
     setNodes((nds) => [
-      ...nds.map(n => ({ ...n, selected: false })), 
+      ...nds.map(n => ({ ...n, selected: false })),
       newNode
     ]);
     setIsAddMenuOpen(false);
-    
+
     // Auto-select and open panel
     setSelectedNode(newNodeId);
     if (window.innerWidth < 768) {
@@ -216,7 +216,7 @@ export function AppCanvas() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      
+
       const selectedNodeId = useAppStore.getState().selectedNodeId;
 
       // Undo / Redo
@@ -260,7 +260,7 @@ export function AppCanvas() {
         if (clipboardRef.current) {
           e.preventDefault();
           takeSnapshot(nodesRef.current, edgesRef.current);
-          
+
           const newNodeId = `node-${Date.now()}`;
           const newNode = {
             ...JSON.parse(JSON.stringify(clipboardRef.current)),
@@ -272,8 +272,8 @@ export function AppCanvas() {
             selected: true,
             zIndex: 1000,
           };
-          
-          setNodes(nds => [...nds.map(n => ({...n, selected: false})), newNode]);
+
+          setNodes(nds => [...nds.map(n => ({ ...n, selected: false })), newNode]);
           useAppStore.getState().setSelectedNode(newNodeId);
         }
       }
@@ -293,10 +293,10 @@ export function AppCanvas() {
       <div className="flex-1 flex items-center justify-center bg-gray-50 dark:bg-[#0f0f1a] transition-colors duration-200">
         <div className="flex flex-col items-center gap-4 animate-in fade-in duration-500">
           <div className="relative w-16 h-16 flex items-center justify-center">
-            <img 
-              src="/logo.png" 
-              alt="Logo" 
-              className="w-12 h-12 object-contain animate-pulse relative z-10" 
+            <img
+              src="/logo.png"
+              alt="Logo"
+              className="w-12 h-12 object-contain animate-pulse relative z-10"
             />
             <div className="absolute inset-0 border-2 border-blue-500/20 border-t-blue-500 rounded-full animate-spin"></div>
           </div>
@@ -359,7 +359,7 @@ export function AppCanvas() {
         <Panel position="bottom-center" className="mb-4 relative">
           {isAddMenuOpen && (
             <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 bg-white dark:bg-[#1a1a2e] border border-gray-200 dark:border-white/[0.08] rounded-xl shadow-xl overflow-hidden py-1 z-50 animate-in slide-in-from-bottom-2 fade-in">
-              <button 
+              <button
                 onClick={() => handleAddNode('Custom Service')}
                 className="w-full text-left px-4 py-2.5 text-sm hover:bg-gray-50 dark:hover:bg-white/[0.04] text-gray-700 dark:text-white/80 transition-colors flex items-center gap-3"
               >
@@ -367,21 +367,21 @@ export function AppCanvas() {
                 Custom Service
               </button>
               <div className="h-px bg-gray-100 dark:bg-white/[0.04] mx-2 my-1" />
-              <button 
+              <button
                 onClick={() => handleAddNode('Mongo')}
                 className="w-full text-left px-4 py-2.5 text-sm hover:bg-emerald-50 dark:hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400 text-gray-700 dark:text-white/80 transition-colors flex items-center gap-3"
               >
                 <div className="w-2 h-2 rounded-full bg-emerald-500" />
                 Mongo Database
               </button>
-              <button 
+              <button
                 onClick={() => handleAddNode('Redis')}
                 className="w-full text-left px-4 py-2.5 text-sm hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400 text-gray-700 dark:text-white/80 transition-colors flex items-center gap-3"
               >
                 <div className="w-2 h-2 rounded-full bg-red-500" />
                 Redis Database
               </button>
-              <button 
+              <button
                 onClick={() => handleAddNode('SQL')}
                 className="w-full text-left px-4 py-2.5 text-sm hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:text-blue-600 dark:hover:text-blue-400 text-gray-700 dark:text-white/80 transition-colors flex items-center gap-3"
               >
@@ -390,8 +390,8 @@ export function AppCanvas() {
               </button>
             </div>
           )}
-          
-          <Button 
+
+          <Button
             onClick={() => setIsAddMenuOpen(!isAddMenuOpen)}
             className="rounded-full shadow-lg bg-blue-600 hover:bg-blue-500 text-white flex items-center gap-2 px-5 h-10"
           >
